@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4efe4;
+  --ink: #1b2a24;
+  --forest: #1d4a38;
+  --forest-deep: #123328;
+  --amber: #e0a106;
+  --amber-deep: #b57d04;
+  --card: #fffdf8;
+  --line: #e2d8c6;
+  --muted: #5c675f;
+  --whatsapp: #128c7e;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-amber: var(--amber);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-fraunces);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-outfit), "Segoe UI", sans-serif;
+}
+
+button, input, select, textarea { font: inherit; }
+
+.display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
