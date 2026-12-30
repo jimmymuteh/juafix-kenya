@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { COUNTIES, EPRA_CLASSES, SERVICES } from "@/lib/catalog";
+import { COUNTIES, EPRA_CLASSES, SERVICES, countyLabel } from "@/lib/catalog";
 import { filterProviders } from "@/lib/filter";
 import type { Provider } from "@/lib/types";
 import { ProviderCard } from "./ProviderCard";
@@ -23,10 +23,11 @@ export function Directory({
   const [county, setCounty] = useState(initialCounty);
   const [service, setService] = useState(initialService);
   const [epra, setEpra] = useState(initialEpra);
+  const [allCounties, setAllCounties] = useState(false);
 
   const results = useMemo(
-    () => filterProviders(providers, { q, county, service, epra }),
-    [providers, q, county, service, epra],
+    () => filterProviders(providers, { q, county, service, epra, allCounties }),
+    [providers, q, county, service, epra, allCounties],
   );
 
   return (
@@ -50,7 +51,7 @@ export function Directory({
           <option value="">All counties</option>
           {COUNTIES.map((item) => (
             <option key={item.slug} value={item.name}>
-              {item.name === "Uasin Gishu" ? "Eldoret / Uasin Gishu" : item.name}
+              {countyLabel(item.name)}
             </option>
           ))}
         </select>
@@ -81,9 +82,21 @@ export function Directory({
           ))}
         </select>
       </div>
+      {county && county !== "Nationwide" ? (
+        <label className="flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={allCounties}
+            onChange={(event) => setAllCounties(event.target.checked)}
+          />
+          <span>Also show technicians based in other counties</span>
+        </label>
+      ) : null}
       <p className="text-sm text-muted">
         {results.length} {results.length === 1 ? "listing" : "listings"}
-        {county ? ` for ${county}` : ""}
+        {county && !allCounties ? ` for ${county}` : ""}
+        {county && allCounties ? " from all counties" : ""}
       </p>
       <div className="grid gap-3">
         {results.map((provider) => (

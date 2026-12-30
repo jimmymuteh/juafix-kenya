@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { DirectoryLoader } from "@/components/DirectoryLoader";
-import { COUNTIES } from "@/lib/catalog";
+import { COUNTIES, POPULAR_COUNTIES } from "@/lib/catalog";
 
 export default function HomePage() {
   return (
@@ -26,15 +26,25 @@ export default function HomePage() {
       </section>
 
       <section className="flex gap-2 overflow-x-auto pb-1">
-        {COUNTIES.map((county) => (
-          <Link
-            key={county.slug}
-            href={`/county/${county.slug}`}
-            className="shrink-0 rounded-full border border-line bg-card px-3 py-2 text-sm font-semibold text-forest"
-          >
-            {county.name === "Uasin Gishu" ? "Eldoret" : county.name}
-          </Link>
-        ))}
+        <Link
+          href="/counties"
+          className="shrink-0 rounded-full border border-forest bg-forest px-3 py-2 text-sm font-semibold text-white"
+        >
+          All 47 counties
+        </Link>
+        {POPULAR_COUNTIES.map((slug) => {
+          const county = COUNTIES.find((item) => item.slug === slug);
+          if (!county) return null;
+          return (
+            <Link
+              key={county.slug}
+              href={`/county/${county.slug}`}
+              className="shrink-0 rounded-full border border-line bg-card px-3 py-2 text-sm font-semibold text-forest"
+            >
+              {county.name === "Uasin Gishu" ? "Eldoret" : county.name}
+            </Link>
+          );
+        })}
       </section>
 
       <section className="rounded-2xl border border-amber bg-card p-4">

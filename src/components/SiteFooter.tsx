@@ -19,6 +19,7 @@ export function SiteFooter() {
           </a>
         </div>
         <div className="flex flex-col gap-2">
+          <Link href="/counties">All 47 counties</Link>
           <Link href="/county/nairobi">Nairobi</Link>
           <Link href="/county/nakuru">Nakuru</Link>
           <Link href="/county/mombasa">Mombasa</Link>

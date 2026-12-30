@@ -13,11 +13,11 @@ export function servesCounty(provider: Provider, countyName: string) {
 
 export function filterProviders(
   providers: Provider[],
-  filters: { q?: string; county?: string; service?: string; epra?: string },
+  filters: { q?: string; county?: string; service?: string; epra?: string; allCounties?: boolean },
 ) {
   const q = filters.q?.trim().toLowerCase() ?? "";
   return providers.filter((provider) => {
-    if (filters.county && !servesCounty(provider, filters.county)) return false;
+    if (!filters.allCounties && filters.county && !servesCounty(provider, filters.county)) return false;
     if (filters.service && !provider.services.includes(filters.service)) return false;
     if (filters.epra && !(provider.epraVerified && provider.epraClasses.includes(filters.epra))) {
       return false;

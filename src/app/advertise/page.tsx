@@ -14,7 +14,7 @@ export default function AdvertisePage() {
         Featured cards sit above ordinary listings and carry a Featured label. A county placement puts your business in front of people already searching that county.
       </p>
       <ul className="list-disc space-y-2 pl-5 text-sm leading-6">
-        <li>Featured county placement, priced in KES.</li>
+        <li>Featured county placement on any of the 47 county pages, priced in KES.</li>
         <li>Repair placement on the inverter repair page.</li>
         <li>A standard listing stays free after the owner approves it.</li>
       </ul>

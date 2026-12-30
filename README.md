@@ -4,8 +4,8 @@ A mobile-first directory of solar installers, inverter and battery repair techni
 
 ## What it does
 
-- Search and filter listings by county, service and EPRA class
-- County pages such as `/county/nakuru` and a repair page at `/inverter-repair`
+- Search and filter listings by any of Kenya's 47 counties, service and EPRA class
+- County pages such as `/county/turkana` and `/county/nakuru`, a county index at `/counties`, and a repair page at `/inverter-repair`
 - Quote requests and business listing requests saved in the app database
 - An owner view at `/admin` for quote leads and pending listings
 

@@ -32,7 +32,7 @@ async function CountyBody({ params }: { params: Promise<{ slug: string }> }) {
         <p className="text-sm font-semibold text-forest">County directory</p>
         <h1 className="display mt-1 text-4xl text-forest-deep">Solar companies in {place}</h1>
         <p className="mt-2 text-sm leading-6 text-muted">
-          Listings that serve {place}, including firms based elsewhere that cover this county. Featured cards are paid or reserved placements.
+          Listings that serve {place}, including nationwide firms you can call or WhatsApp from this county. Use the checkbox to also see technicians based elsewhere in Kenya. Featured cards are paid or reserved placements.
         </p>
       </div>
       <DirectoryLoader county={county.name} />

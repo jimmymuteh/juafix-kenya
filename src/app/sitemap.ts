@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/list-your-business",
     "/epra",
     "/advertise",
+    "/counties",
     ...COUNTIES.map((county) => `/county/${county.slug}`),
   ];
   return paths.map((path) => ({
