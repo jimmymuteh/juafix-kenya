@@ -4,6 +4,7 @@ import { AdminLogin } from "@/components/AdminLogin";
 import { AdminPanel } from "@/components/AdminPanel";
 import { pageIsAdmin } from "@/lib/admin";
 import { sql } from "@/lib/db";
+import { listAdminQuotes } from "@/lib/leads";
 
 async function AdminBody() {
   await connection();
@@ -22,9 +23,9 @@ async function AdminBody() {
   return (
     <div className="space-y-4">
       <h1 className="display text-4xl text-forest-deep">Owner leads</h1>
-      <p className="text-sm text-muted">Review quote requests and approve or reject new business listings.</p>
+      <p className="text-sm text-muted">Confirm quote requests, record paid sales, and approve or reject new business listings.</p>
       <AdminPanel
-        initialQuotes={await sql(`select id, name, phone, county, town, need, budget_kes, notes, created_at from quote_requests order by created_at desc limit 200`)}
+        initialQuotes={await listAdminQuotes()}
         initialListings={await sql(`select id, business_name, county, town, services, epra_class, epra_number, phone, website, notes, status, created_at from listing_requests order by created_at desc limit 200`)}
       />
     </div>

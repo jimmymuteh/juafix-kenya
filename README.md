@@ -26,4 +26,4 @@ Local data is stored in `.pglite/`. The published app uses its own Postgres data
 
 ## Owner leads
 
-`/admin` shows submitted quotes and pending listings. Locally, the development preview can open that page. On a public deployment, open it with the `ADMIN_ACCESS_TOKEN` from the app secrets card.
+`/admin` shows submitted quotes and pending listings. On each quote you can set the lead status, keep payment notes, and record up to 3 paid sales with the technician name, amount in KES, and M-Pesa code. Locally, the development preview can open that page. On a public deployment, open it with the `ADMIN_ACCESS_TOKEN` from the app secrets card.
